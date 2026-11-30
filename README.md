@@ -1,8 +1,8 @@
 # API de Conversión de Moneda (CLP a USD)
 
-API REST desarrollada con Laravel que convierte montos en pesos chilenos (CLP) a dólares estadounidenses (USD), aplicando lógica de negocio, validación de datos y manejo de errores. Todas las respuestas se entregan en formato JSON.
+API REST desarrollada con Laravel que convierte montos en pesos chilenos (CLP) a dólares estadounidenses (USD) teniendo en cuenta el manejo de errores. Todas las respuestas se entregan en formato JSON.
 
->Nota:la tasa de cambio es fija (950 CLP por cada 1 USD) y se utiliza exclusivamente para fines de esta tarea.
+> Nota:la tasa de cambio es fija (950 CLP por cada 1 USD) y se utiliza exclusivamente para fines de esta tarea.
 
 ## Requisitos
 
@@ -14,46 +14,38 @@ API REST desarrollada con Laravel que convierte montos en pesos chilenos (CLP) a
 
 1. Clonar el repositorio con git (o descargar y descomprimir) y entrar a la carpeta:
 
-   ```bash
-   git clone <URL_DEL_REPOSITORIO>
-   cd <CARPETA_DEL_PROYECTO>
-   ```
+    ```bash
+    git clone <https://github.com/Horrorstate/API-REST-CLP-a-USD>
+    ```
 
-2. Instala las dependencias:
+2. Instalar las dependencias:
 
-   ```bash
-   composer install
-   ```
+    ```bash
+    composer install
+    ```
 
-3. Crea el archivo de entorno:
+3. Crear el archivo de entorno:
 
-   ```bash
-   cp .env.example .env
-   ```
+    ```bash
+    cp .env.example .env
+    ```
 
-   En Windows (PowerShell o CMD):
+4. Generar la clave de la aplicación:
 
-   ```bash
-   copy .env.example .env
-   ```
+    ```bash
+    php artisan key:generate
+    ```
 
-4. Genera la clave de la aplicación:
+5. Ejecutar las migraciones (el proyecto usa SQLite por defecto, no se requiere configurar una base de datos externa):
 
-   ```bash
-   php artisan key:generate
-   ```
-
-5. Ejecuta las migraciones (el proyecto usa SQLite por defecto, no requiere configurar una base de datos externa):
-
-   ```bash
-   php artisan migrate
-   ```
-
-   Si Laravel pregunta por crear el archivo `database/database.sqlite`, responde **yes**.
+    ````bash
+    php artisan migrate
+    ```.
+    ````
 
 ## Ejecución
 
-Levanta el servidor de desarrollo:
+Levantar el servidor:
 
 ```bash
 php artisan serve
@@ -73,7 +65,7 @@ php artisan route:list --path=api
 
 ## Documentación de endpoints
 
-Todos los endpoints tienen el prefijo `/api` y responden en JSON. Se recomienda enviar el header `Accept: application/json`.
+Todos los endpoints tienen el prefijo `/api` y responden en JSON.
 
 ### 1. Consultar la tasa de cambio
 
@@ -85,10 +77,10 @@ Devuelve la tasa de cambio utilizada por la API.
 
 ```json
 {
-  "moneda_origen": "CLP",
-  "moneda_destino": "USD",
-  "tasa": 950,
-  "descripcion": "1 USD equivale a 950 CLP"
+    "moneda_origen": "CLP",
+    "moneda_destino": "USD",
+    "tasa": 950,
+    "descripcion": "1 USD equivale a 950 CLP"
 }
 ```
 
@@ -97,25 +89,17 @@ Devuelve la tasa de cambio utilizada por la API.
 **`POST /api/convert`**
 
 Recibe un monto en pesos chilenos y devuelve su equivalente en dólares, redondeado a dos decimales.
+Para ello, se deben cumplir las condiciones:
 
-**Headers:**
-
-| Header | Valor |
-|---|---|
-| Accept | application/json |
-| Content-Type | application/json |
-
-**Body (JSON):**
-
-| Campo | Tipo | Obligatorio | Reglas |
-|---|---|---|---|
-| monto | entero | Sí | Debe ser un número entero mayor que 0 |
+- El monto debe existir
+- Debe ser mayor a 0 y menor a 100.000.001
+- Debe ser un número entero
 
 Ejemplo:
 
 ```json
 {
-  "monto": 19000
+    "monto": 19000
 }
 ```
 
@@ -123,9 +107,9 @@ Ejemplo:
 
 ```json
 {
-  "monto_clp": 19000,
-  "monto_usd": 20,
-  "tasa": 950
+    "monto_clp": 19000,
+    "monto_usd": 20,
+    "tasa": 950
 }
 ```
 
@@ -133,9 +117,9 @@ Ejemplo con redondeo (`monto` = 1000):
 
 ```json
 {
-  "monto_clp": 1000,
-  "monto_usd": 1.05,
-  "tasa": 950
+    "monto_clp": 1000,
+    "monto_usd": 1.05,
+    "tasa": 950
 }
 ```
 
@@ -145,62 +129,32 @@ Cuando el campo `monto` falta, no es un entero o no es mayor que cero.
 
 ```json
 {
-  "message": "El monto es obligatorio.",
-  "errors": {
-    "monto": [
-      "El monto es obligatorio."
-    ]
-  }
+    "message": "Se necesita un monto obligatorio.",
+    "errors": {
+        "monto": ["Se necesita un monto obligatorio."]
+    }
 }
 ```
 
-Mensajes posibles para el campo `monto`:
+Mensajes posibles para el campo 'monto':
 
-| Caso | Mensaje |
-|---|---|
-| Campo ausente | El monto es obligatorio. |
-| Valor no entero (por ejemplo `"hola"` o `1500.5`) | El monto debe ser un número entero. |
-| Valor menor o igual a cero | El monto debe ser mayor que cero. |
-
-### Otros errores
-
-**Ruta inexistente (404 Not Found):**
-
-```json
-{
-  "message": "La ruta solicitada no existe."
-}
-```
-
-### Resumen de códigos HTTP
-
-| Código | Significado | Cuándo ocurre |
-|---|---|---|
-| 200 | OK | Consulta o conversión exitosa |
-| 404 | Not Found | La ruta solicitada no existe |
-| 422 | Unprocessable Entity | Los datos enviados no superan la validación |
+- "Se necesita un monto obligatorio"
+- "El monto debe ser un numero"
+- "El monto debe ser mayor que cero"
+- "El monto debe ser menor que 100.000.000"
+- "El monto debe ser un número entero"
 
 ## Probar la API
 
 Puedes probar los endpoints con Postman, Thunder Client (extensión de VSCode) o curl.
 
-Ejemplo con curl:
-
-```bash
-curl http://127.0.0.1:8000/api/exchange-rate
-
-curl -X POST http://127.0.0.1:8000/api/convert \
-  -H "Accept: application/json" \
-  -H "Content-Type: application/json" \
-  -d '{"monto": 19000}'
-```
+Para este caso, se utilizó la extensión de VSCode: Thunder Client.
 
 ## Estructura relevante del proyecto
 
 ```
 app/Http/Controllers/Api/ConversionController.php   # Lógica de la conversión y validaciones
 routes/api.php                                       # Definición de las rutas de la API
-bootstrap/app.php                                    # Manejo de errores en formato JSON
 ```
 
 ## Tecnologías
@@ -208,3 +162,5 @@ bootstrap/app.php                                    # Manejo de errores en form
 - PHP 8.2+
 - Laravel
 - SQLite
+
+Actividad realizada por HorrorState [Nicolás]
