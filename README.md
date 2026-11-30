@@ -125,8 +125,8 @@ Ejemplo con redondeo (`monto` = 1000):
 
 **Errores de validación (422 Unprocessable Entity):**
 
-Cuando el campo `monto` falta, no es un entero o no es mayor que cero o supera el máximo permitido.
-
+Cuando el campo `monto` falta, no es un entero, no es mayor que cero o supera el máximo permitido.
+Ejemplo:
 ```json
 {
     "message": "Se necesita un monto obligatorio.",
@@ -139,9 +139,9 @@ Cuando el campo `monto` falta, no es un entero o no es mayor que cero o supera e
 Mensajes posibles para el campo 'monto':
 
 - "Se necesita un monto obligatorio"
-- "El monto debe ser un numero"
+- "El monto debe ser un número"
 - "El monto debe ser mayor que cero"
-- "El monto debe ser menor que 100.000.000"
+- "El monto debe ser menor que 100.000.001"
 - "El monto debe ser un número entero"
 
 ## Probar la API
