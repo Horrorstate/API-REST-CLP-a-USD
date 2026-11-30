@@ -31,7 +31,7 @@ class ConversionController extends Controller
             'monto.required' => "Se necesita un monto obligatrio",
             'monto.numeric' => "El monto debe ser un numero",
             'monto.gt' => "El monto debe ser mayor que cero",
-            'monto.lte' => "El monto debe ser menor que 100.000.000",
+            'monto.lte' => "El monto debe ser menor que 100.000.001",
             'monto.integer' => "El monto debe ser un número entero"
         ]
         );
