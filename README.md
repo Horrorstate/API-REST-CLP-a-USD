@@ -15,7 +15,8 @@ API REST desarrollada con Laravel que convierte montos en pesos chilenos (CLP) a
 1. Clonar el repositorio con git (o descargar y descomprimir) y entrar a la carpeta:
 
     ```bash
-    git clone <https://github.com/Horrorstate/API-REST-CLP-a-USD>
+    git clone https://github.com/Horrorstate/API-REST-CLP-a-USD
+    cd API-REST-CLP-a-USD
     ```
 
 2. Instalar las dependencias:
@@ -41,7 +42,6 @@ API REST desarrollada con Laravel que convierte montos en pesos chilenos (CLP) a
     ````bash
     php artisan migrate
     ```.
-    ````
 
 ## Ejecución
 
@@ -125,7 +125,7 @@ Ejemplo con redondeo (`monto` = 1000):
 
 **Errores de validación (422 Unprocessable Entity):**
 
-Cuando el campo `monto` falta, no es un entero o no es mayor que cero.
+Cuando el campo `monto` falta, no es un entero o no es mayor que cero o supera el máximo permitido.
 
 ```json
 {
